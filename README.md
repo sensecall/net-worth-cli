@@ -210,6 +210,61 @@ This keeps your dataset robust as it grows.
 
 ---
 
+## Public API
+
+```ts
+import {
+  parseNetWorthData,
+  selectLatestUpdates,
+  computePosition,
+  NetWorthDataSchema,
+  AccountSchema,
+  UpdateSchema
+} from "net-worth-core";
+```
+
+### Functions
+
+- `parseNetWorthData(input: unknown): NetWorthData`
+  - Validates input with Zod and returns typed data.
+- `selectLatestUpdates(data: NetWorthData): Map<string, Update>`
+  - Selects one deterministic latest update per account.
+- `computePosition(data: NetWorthData): Position`
+  - Computes per-account rows, totals, and optional breakdowns by category and owner.
+
+### Tie-break rules for latest updates
+
+For updates of the same account on the same `date`:
+1. latest `createdAt` wins (only when present on both)
+2. otherwise lexicographically greatest `id` wins (only when present on both)
+3. otherwise stable array order (last wins)
+
+---
+
+## Development
+
+```bash
+pnpm install
+pnpm test
+pnpm typecheck
+pnpm build
+```
+
+### Project structure
+
+```text
+src/
+  schema.ts
+  parse.ts
+  compute.ts
+  index.ts
+test/
+  schema.test.ts
+  compute.test.ts
+```
+
+---
+
 ## Intended Roadmap
 
 This core intentionally starts small. Likely follow-ons include:
